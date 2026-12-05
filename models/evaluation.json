@@ -1,0 +1,228 @@
+{
+  "note": "Results of notebooks/03_features_and_models.ipynb on the 6,964-review test set. The selected model is the improved logistic regression (section 18).",
+  "test_reviews": 6964,
+  "selected_model": {
+    "accuracy": 0.887,
+    "precision": 0.894,
+    "recall": 0.875,
+    "f1": 0.884
+  },
+  "confusion_matrix": {
+    "tn": 3156,
+    "fp": 358,
+    "fn": 431,
+    "tp": 3019
+  },
+  "models": [
+    {
+      "model": "Baseline",
+      "train": 0.504,
+      "validation": 0.505,
+      "test": 0.505,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "selected": false,
+      "course": true
+    },
+    {
+      "model": "Decision tree",
+      "train": 0.847,
+      "validation": 0.762,
+      "test": 0.76,
+      "precision": 0.745,
+      "recall": 0.784,
+      "f1": 0.764,
+      "selected": false,
+      "course": true
+    },
+    {
+      "model": "k-NN (k = 51)",
+      "train": 0.8,
+      "validation": 0.794,
+      "test": 0.794,
+      "precision": 0.76,
+      "recall": 0.854,
+      "f1": 0.805,
+      "selected": false,
+      "course": true
+    },
+    {
+      "model": "Naive Bayes",
+      "train": 0.928,
+      "validation": 0.835,
+      "test": 0.842,
+      "precision": 0.903,
+      "recall": 0.763,
+      "f1": 0.827,
+      "selected": false,
+      "course": false
+    },
+    {
+      "model": "Logistic regression",
+      "train": 0.913,
+      "validation": 0.855,
+      "test": 0.857,
+      "precision": 0.861,
+      "recall": 0.848,
+      "f1": 0.854,
+      "selected": false,
+      "course": true,
+      "note": "First model"
+    },
+    {
+      "model": "Linear SVM",
+      "train": 0.953,
+      "validation": 0.855,
+      "test": 0.862,
+      "precision": 0.863,
+      "recall": 0.859,
+      "f1": 0.861,
+      "selected": false,
+      "course": false
+    },
+    {
+      "model": "Two text views",
+      "train": 0.976,
+      "validation": 0.864,
+      "test": 0.866,
+      "precision": 0.873,
+      "recall": 0.855,
+      "f1": 0.864,
+      "selected": false,
+      "course": true,
+      "note": "Logistic regression that also reads a lightly cleaned copy"
+    },
+    {
+      "model": "Improved model",
+      "train": 0.969,
+      "validation": 0.892,
+      "test": 0.887,
+      "precision": 0.894,
+      "recall": 0.875,
+      "f1": 0.884,
+      "selected": true,
+      "course": true,
+      "note": "Selected: two text views, trained on 160,125 reviews"
+    }
+  ],
+  "accuracy_by_game": [
+    {
+      "game": "Starfield",
+      "accuracy": 0.905
+    },
+    {
+      "game": "No Man's Sky",
+      "accuracy": 0.904
+    },
+    {
+      "game": "Cyberpunk 2077",
+      "accuracy": 0.901
+    },
+    {
+      "game": "Elden Ring",
+      "accuracy": 0.89
+    },
+    {
+      "game": "PUBG",
+      "accuracy": 0.882
+    },
+    {
+      "game": "CS2",
+      "accuracy": 0.838
+    }
+  ],
+  "accuracy_by_length": [
+    {
+      "length": "1 word",
+      "accuracy": 0.883
+    },
+    {
+      "length": "2-3",
+      "accuracy": 0.879
+    },
+    {
+      "length": "4-10",
+      "accuracy": 0.876
+    },
+    {
+      "length": "11-30",
+      "accuracy": 0.901
+    },
+    {
+      "length": "31+",
+      "accuracy": 0.895
+    }
+  ],
+  "confidence_level": 0.8,
+  "confident": {
+    "reviews_answered": 0.768,
+    "accuracy": 0.952,
+    "precision": 0.96,
+    "recall": 0.941,
+    "f1": 0.951
+  },
+  "confidence_curve": [
+    {
+      "level": 0.5,
+      "answered": 1.0,
+      "accuracy": 0.887
+    },
+    {
+      "level": 0.6,
+      "answered": 0.935,
+      "accuracy": 0.914
+    },
+    {
+      "level": 0.7,
+      "answered": 0.859,
+      "accuracy": 0.935
+    },
+    {
+      "level": 0.8,
+      "answered": 0.768,
+      "accuracy": 0.952
+    },
+    {
+      "level": 0.85,
+      "answered": 0.705,
+      "accuracy": 0.96
+    },
+    {
+      "level": 0.9,
+      "answered": 0.615,
+      "accuracy": 0.972
+    },
+    {
+      "level": 0.95,
+      "answered": 0.476,
+      "accuracy": 0.982
+    }
+  ],
+  "learning_curve": [
+    {
+      "reviews": 20890,
+      "accuracy": 0.864
+    },
+    {
+      "reviews": 30890,
+      "accuracy": 0.874
+    },
+    {
+      "reviews": 40890,
+      "accuracy": 0.877
+    },
+    {
+      "reviews": 60890,
+      "accuracy": 0.879
+    },
+    {
+      "reviews": 100890,
+      "accuracy": 0.886
+    },
+    {
+      "reviews": 160125,
+      "accuracy": 0.892
+    }
+  ]
+}

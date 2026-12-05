@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Editor and tool settings
+.vscode/
+.idea/
+
+# Extra training reviews: about 170 MB, rebuilt with two commands (see README)
+data/raw_extra/
+data/processed/steam_reviews_extra_clean.csv
+
+# Course material that is not ours to share
+lecs/
+Project - Brief.docx
+
+# Office lock files
+~$*

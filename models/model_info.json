@@ -1,0 +1,62 @@
+{
+  "model": "Logistic regression (C = 3)",
+  "features": "TF-IDF on the cleaned text (1-2 word phrases) and on the lightly cleaned text (1-3 word phrases)",
+  "threshold": 0.5,
+  "trained_on_reviews": 167088,
+  "vocabulary_size": 1742538,
+  "test_metrics": {
+    "accuracy": 0.8904,
+    "precision": 0.8969,
+    "recall": 0.88,
+    "F1": 0.8884
+  },
+  "confidence_level": 0.8,
+  "confident": {
+    "reviews_answered": 0.7758,
+    "accuracy": 0.9522,
+    "precision": 0.9597,
+    "recall": 0.9424,
+    "F1": 0.951
+  },
+  "confidence_curve": [
+    {
+      "level": 0.5,
+      "answered": 1.0,
+      "accuracy": 0.8904
+    },
+    {
+      "level": 0.6,
+      "answered": 0.9394,
+      "accuracy": 0.9116
+    },
+    {
+      "level": 0.7,
+      "answered": 0.8629,
+      "accuracy": 0.9356
+    },
+    {
+      "level": 0.8,
+      "answered": 0.7758,
+      "accuracy": 0.9522
+    },
+    {
+      "level": 0.85,
+      "answered": 0.7183,
+      "accuracy": 0.9606
+    },
+    {
+      "level": 0.9,
+      "answered": 0.631,
+      "accuracy": 0.9711
+    },
+    {
+      "level": 0.95,
+      "answered": 0.4914,
+      "accuracy": 0.9798
+    }
+  ],
+  "labels": {
+    "0": "negative",
+    "1": "positive"
+  }
+}

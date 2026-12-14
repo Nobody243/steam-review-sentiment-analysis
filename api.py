@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 import dashboard_data as dd
 from collect_reviews import SteamClient
 from sentiment_predictor import confidence_level, load_info, load_model, predict
+from text_preprocessing import pipeline_steps
 
 ROOT = Path(__file__).parent
 DIST = ROOT / "frontend" / "dist"
@@ -148,6 +149,13 @@ class BatchIn(BaseModel):
 @app.post("/api/predict")
 def predict_one(body: ReviewIn):
     return prediction_json(predict(get("model"), body.review))
+
+
+@app.post("/api/preprocess")
+def preprocess(body: ReviewIn):
+    """Every cleaning step for one review, then the model's answer on the result."""
+    result = prediction_json(predict(get("model"), body.review), top=6)
+    return {"steps": pipeline_steps(body.review), "prediction": result}
 
 
 @app.post("/api/predict-batch")

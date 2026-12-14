@@ -126,6 +126,30 @@ def clean_text(text):
     return " ".join(clean_tokens(text))
 
 
+def pipeline_steps(text):
+    """The same steps as clean_tokens(), but keeping the text after each one (for the dashboard)."""
+    text = text if isinstance(text, str) else ""
+    steps = [{"id": "raw", "text": text}]
+    text = strip_markup(text)
+    steps.append({"id": "markup", "text": text})
+    text = text.lower()
+    steps.append({"id": "lower", "text": text})
+    text = expand_contractions(text)
+    steps.append({"id": "contractions", "text": text})
+    text = handle_numerals(text)
+    steps.append({"id": "numerals", "text": re.sub(r"\s+", " ", text).strip()})
+    text = shorten_repeats(keep_letters(text))
+    tokens = tokenize(text)
+    steps.append({"id": "letters", "text": " ".join(tokens)})
+    kept = remove_stop_words(tokens)
+    steps.append({"id": "stopwords", "text": " ".join(kept),
+                  "removed": [t for t in tokens if t not in kept]})
+    lemmas = lemmatize(kept)
+    steps.append({"id": "lemmatise", "text": " ".join(lemmas),
+                  "changed": [[a, b] for a, b in zip(kept, lemmas) if a != b]})
+    return steps
+
+
 # ------------------------------------------------------------------ input for the improved model
 # The improved model reads each review twice: once fully cleaned (as above) and once only
 # lightly cleaned, so that word forms, "!" and "?" and three-word phrases are not lost.

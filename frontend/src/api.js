@@ -36,6 +36,7 @@ export const api = {
   reviews: (filters, extra) => request(`/api/reviews${query({ ...filterParams(filters), ...extra })}`),
   reviewsCsvUrl: (filters, extra) => `/api/reviews.csv${query({ ...filterParams(filters), ...extra })}`,
   predict: (review) => post("/api/predict", { review }),
+  preprocess: (review) => post("/api/preprocess", { review }),
   predictBatch: (reviews) => post("/api/predict-batch", { reviews }),
   live: (appId, limit) => request(`/api/live${query({ app_id: appId, limit })}`),
   model: () => request("/api/model"),

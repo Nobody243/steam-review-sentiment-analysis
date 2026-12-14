@@ -63,6 +63,18 @@ def test_predict():
     assert unknown["contributions"] == []
 
 
+def test_preprocess_shows_every_step():
+    review = "[h1]SOOOO good[/h1] but it DOESN'T work!! Crashes every 5 minutes, 3/10 http://x.com"
+    body = client.post("/api/preprocess", json={"review": review}).json()
+    steps = {s["id"]: s for s in body["steps"]}
+    assert list(steps) == ["raw", "markup", "lower", "contractions", "numerals", "letters", "stopwords", "lemmatise"]
+    assert steps["letters"]["text"] == "soo good but it does not work crashes every minutes scorelow"
+    assert steps["lemmatise"]["text"] == "soo good not work crash every minute scorelow"
+    assert steps["stopwords"]["removed"] == ["but", "it", "does"]
+    assert body["prediction"]["cleaned"] == steps["lemmatise"]["text"]
+    assert body["prediction"]["sentiment"] == "negative"
+
+
 def test_predict_batch_skips_blank_lines():
     body = client.post("/api/predict-batch", json={"reviews": ["good game", "  ", "trash", "!!!"]}).json()
     assert [r["sentiment"] for r in body["rows"]] == ["positive", "negative", "unknown"]

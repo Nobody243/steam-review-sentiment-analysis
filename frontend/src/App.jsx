@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ThumbsUp, BarChart3, Gauge as GaugeIcon, LayoutDashboard, ListChecks, MessageSquareText, Radio, Search } from "lucide-react";
+import { ThumbsUp, BarChart3, Gauge as GaugeIcon, LayoutDashboard, ListChecks, MessageSquareText, Radio, Search, Workflow } from "lucide-react";
 import { api, pct } from "./api.js";
 import { useLoad } from "./hooks.js";
 import { ErrorBox, Spinner } from "./ui.jsx";
@@ -9,10 +9,12 @@ import Analyze from "./pages/Analyze.jsx";
 import Batch from "./pages/Batch.jsx";
 import Live from "./pages/Live.jsx";
 import Model from "./pages/Model.jsx";
+import Pipeline from "./pages/Pipeline.jsx";
 
 const PAGES = [
   { id: "overview", label: "Overview", icon: LayoutDashboard, title: "Overview", blurb: "What the 34,817 reviews look like, with filters." },
   { id: "explorer", label: "Data explorer", icon: Search, title: "Data explorer", blurb: "Search and filter every review in the dataset." },
+  { id: "pipeline", label: "Preprocessing", icon: Workflow, title: "Preprocessing pipeline", blurb: "Follow one review through every cleaning step, then into the model." },
   { id: "analyze", label: "Analyze a review", icon: MessageSquareText, title: "Analyze a review", blurb: "Type a review and see what the model predicts, and why." },
   { id: "batch", label: "Batch analysis", icon: ListChecks, title: "Batch analysis", blurb: "Run the model on many reviews at once." },
   { id: "live", label: "Live from Steam", icon: Radio, title: "Live from Steam", blurb: "The newest reviews on Steam right now, judged by the model." },
@@ -73,6 +75,7 @@ export default function App() {
           <>
             {page === "overview" && <Overview meta={meta.data} />}
             {page === "explorer" && <Explorer meta={meta.data} onAnalyze={openInAnalyze} />}
+            {page === "pipeline" && <Pipeline />}
             {page === "analyze" && <Analyze initialText={analyzeText} />}
             {page === "batch" && <Batch />}
             {page === "live" && <Live meta={meta.data} onAnalyze={openInAnalyze} />}

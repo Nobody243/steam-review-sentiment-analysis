@@ -53,6 +53,18 @@ def load_info(path=INFO_PATH):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+_FEATURE_NAMES = {}
+
+
+def feature_names(vectorizer):
+    """The vectorizer's term list, built once: rebuilding 1.7 million names took about 1.7 s per review."""
+    cached = _FEATURE_NAMES.get(id(vectorizer))
+    if cached is None or cached[0] is not vectorizer:
+        cached = (vectorizer, vectorizer.get_feature_names_out())
+        _FEATURE_NAMES[id(vectorizer)] = cached
+    return cached[1]
+
+
 def predict(model, review, threshold=0.5, level=None):
     """Clean one review and predict its sentiment.
 
@@ -74,7 +86,7 @@ def predict(model, review, threshold=0.5, level=None):
     confidence = p if sentiment == "positive" else 1 - p
 
     # The same phrase can be seen in both views of the review; its two contributions are added up
-    terms = [name.split("__", 1)[-1] for name in vectorizer.get_feature_names_out()[x.indices]]
+    terms = [name.split("__", 1)[-1] for name in feature_names(vectorizer)[x.indices]]
     contributions = (
         pd.DataFrame({"term": terms, "contribution": x.data * classifier.coef_[0][x.indices]})
         .groupby("term", as_index=False, sort=False)["contribution"].sum()
